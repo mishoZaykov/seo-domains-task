@@ -21,6 +21,13 @@ services:
       - ./api:/var/www/html
     depends_on: [db]
     command: php artisan serve --host=0.0.0.0 --port=8001
+    environment:
+      - DB_CONNECTION=mysql
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=network_1
+      - DB_USERNAME=root
+      - DB_PASSWORD=root
 
   api2:
     build:
@@ -33,7 +40,13 @@ services:
       - ./api:/var/www/html
     depends_on: [db]
     command: php artisan serve --host=0.0.0.0 --port=8002
-
+    environment:
+      - DB_CONNECTION=mysql
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=network_2
+      - DB_USERNAME=root
+      - DB_PASSWORD=root
   ui:
     build:
       context: .
